@@ -1,0 +1,3 @@
+# Delivery guarantee
+
+A local SQLite transaction records actor state, inbox receipt, and outbox event together. An inbound message ID is scoped by actor and retained indefinitely in this prototype; reuse with different inputs is rejected. The outbound stable ID is (actor,message). Send may repeat after a crash before acknowledgement; the receiving endpoint must deduplicate where required. This ledger owns its own state, not the separate atto-storage-sqlite database or distributed fencing authority. A later integration must use a single authoritative transaction boundary. No exactly-once external effects, garbage collection, authenticated dispatch, or remote authority is implied.
